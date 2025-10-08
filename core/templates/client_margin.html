@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Cliente {{ client.name }}{% endblock %}
+{% block content %}
+<h2>Resumo do Cliente {{ client.name }}</h2>
+<p><strong>Total de Reservas:</strong> {{ summary.reservations_count }}</p>
+<p><strong>Receita Total:</strong> {{ summary.total_revenue }} €</p>
+<p><strong>Custo Total:</strong> {{ summary.total_cost }} €</p>
+<p><strong>Margem Total:</strong> {{ summary.total_margin }} € ({{ summary.margin_pct }} %)</p>
+
+<a href="{% url 'reservations_list' %}" class="btn btn-outline-danger">Voltar</a>
+{% endblock %}

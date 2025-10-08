@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Reserva {{ reservation.code }}{% endblock %}
+{% block content %}
+<h2>Detalhes da Reserva {{ reservation.code }}</h2>
+<p><strong>Cliente:</strong> {{ reservation.client.name }}</p>
+<p><strong>Tipo:</strong> {{ reservation.type }}</p>
+<p><strong>Valor Faturado:</strong> {{ reservation.billed_value }} €</p>
+
+<h4>Resultado do Cálculo</h4>
+<ul>
+    <li><strong>Custo:</strong> {{ result.cost }} €</li>
+    <li><strong>Margem:</strong> {{ result.margin }} €</li>
+    <li><strong>Margem %:</strong> {{ result.margin_pct }}%</li>
+</ul>
+
+<h5>Breakdown</h5>
+<table class="table table-bordered">
+    <thead><tr><th>Categoria</th><th>Valor</th></tr></thead>
+    <tbody>
+    {% for k,v in result.breakdown.items %}
+        <tr><td>{{ k }}</td><td>{{ v }} €</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+<a href="{% url 'reservations_list' %}" class="btn btn-outline-danger">Voltar</a>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Reservas{% endblock %}
+{% block content %}
+<h2>Lista de Reservas</h2>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Cliente</th>
+            <th>Tipo</th>
+            <th>Valor Faturado</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for r in reservations %}
+        <tr>
+            <td>{{ r.code }}</td>
+            <td>{{ r.client.name }}</td>
+            <td>{{ r.type }}</td>
+            <td>{{ r.billed_value }} €</td>
+            <td><a href="{% url 'reservation_detail' r.id %}" class="btn btn-sm btn-brand">Ver detalhes</a></td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
